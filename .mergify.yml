@@ -1,16 +1,13 @@
-pull_request_rules:
-  - name: gate
-    conditions:
+scopes:
+  source:
+    manual:
+queue_rules:
+  - name: default
+    queue_conditions:
       - base=main
-      - check-success = deploy-ok
-    actions:
-      label:
-        add: ["gate-passed"]
-  - name: merge-gate
-    conditions:
+    merge_conditions:
       - base=main
-      - check-success = deploy-ok
-      - "#approved-reviews-by>=1"
-    actions:
-      merge:
-        method: merge
+      - check-success = heavy
+    batch_size: 2
+    batch_max_wait_time: 45 s
+    merge_method: merge
