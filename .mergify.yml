@@ -6,3 +6,11 @@ pull_request_rules:
     actions:
       label:
         add: ["gate-passed"]
+  - name: merge-gate
+    conditions:
+      - base=main
+      - check-success = deploy-ok
+      - "#approved-reviews-by>=1"
+    actions:
+      merge:
+        method: merge
