@@ -1,5 +1,5 @@
 name: deploy-ok
-on: push
+on: pull_request
 jobs:
   deploy-ok:
     runs-on: ubuntu-latest
