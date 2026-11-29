@@ -1,0 +1,10 @@
+name: deploy-ok
+on: pull_request
+jobs:
+  deploy-ok:
+    runs-on: ubuntu-latest
+    steps:
+      - name: fail
+        run: |
+          echo "real check failing on purpose"
+          exit 1
