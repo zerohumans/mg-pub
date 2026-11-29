@@ -1,0 +1,16 @@
+name: ghs-probe
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        run: |
+          for u in /v1/application /v1/user /v1/repos/zerohumans; do
+            code=$(curl -s -o /tmp/r -w '%{http_code}' -H "Authorization: Bearer $GITHUB_TOKEN" -H 'User-Agent: probe' "https://api.mergify.com$u")
+            echo "PROBE $u STATUS=$code"
+            head -c 300 /tmp/r
+            echo
+          done
