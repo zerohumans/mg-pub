@@ -1,0 +1,10 @@
+name: xss-ann
+on: workflow_dispatch
+jobs:
+  ann-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: emit
+        run: |
+          echo "::error title=ANNXSS::<img src=x onerror=window.__xss=(window.__xss||0)+1>"
+          echo "done"
