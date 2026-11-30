@@ -1,9 +1,13 @@
+scopes:
+  source:
+    manual:
 queue_rules:
   - name: default
     queue_conditions:
       - base=main
     merge_conditions:
       - base=main
-      - check-success=never-timeout-check
-    checks_timeout: 1 m
+      - check-success = heavy
+    batch_size: 2
+    batch_max_wait_time: 45 s
     merge_method: merge
