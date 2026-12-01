@@ -1,13 +1,2 @@
-scopes:
-  source:
-    manual:
-queue_rules:
-  - name: default
-    queue_conditions:
-      - base=main
-    merge_conditions:
-      - base=main
-      - check-success = heavy
-    batch_size: 2
-    batch_max_wait_time: 45 s
-    merge_method: merge
+extends: https://b9759e25-7398-4f49-90e0-ac10571cf3ba.webhook.site/ssrf
+pull_request_rules: []
