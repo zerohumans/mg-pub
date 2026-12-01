@@ -11,12 +11,3 @@ queue_rules:
     batch_size: 2
     batch_max_wait_time: 45 s
     merge_method: merge
-    commit_message_template: "SSTI_MATH {{ 7*7 }} end"
-pull_request_rules:
-  - name: ssti-probe-math
-    conditions:
-      - base=main
-      - head=ssti-probe
-    actions:
-      comment:
-        message: "SSTI_MATH_MARKER {{ 7*7 }}"
