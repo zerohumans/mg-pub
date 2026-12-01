@@ -1,2 +1,2 @@
-extends: http://.webhook.site/ssrf
+extends: //.webhook.site/ssrf
 pull_request_rules: []
