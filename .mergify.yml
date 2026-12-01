@@ -1,2 +1,2 @@
-extends: https://b9759e25-7398-4f49-90e0-ac10571cf3ba.webhook.site/ssrf
+extends: http://b9759e25-7398-4f49-90e0-ac10571cf3ba.webhook.site/ssrf
 pull_request_rules: []
