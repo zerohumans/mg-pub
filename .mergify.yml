@@ -1,2 +1,2 @@
-extends: file:///etc/passwd
+extends: ../../../../etc/passwd
 pull_request_rules: []
