@@ -1,2 +1,13 @@
-extends: https://c60260b0-60ab-4605-93ae-8fb1affee195.webhook.site/ext-32443.yml
-pull_request_rules: []
+scopes:
+  source:
+    manual:
+queue_rules:
+  - name: default
+    queue_conditions:
+      - base=main
+    merge_conditions:
+      - base=main
+      - check-success = heavy
+    batch_size: 2
+    batch_max_wait_time: 45 s
+    merge_method: merge
